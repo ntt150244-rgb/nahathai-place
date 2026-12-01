@@ -1606,7 +1606,7 @@
             document.getElementById('billModal').classList.remove('hidden');
         }
 
-        async function saveCustomRoomRates() {
+       async function saveCustomRoomRates() {
             const roomId = Number(document.getElementById('modalRoomId').value);
             const rentVal = Number(document.getElementById('rentAmount').value || 0);
             const cableVal = Number(document.getElementById('cableAmount').value || 0);
@@ -1624,8 +1624,14 @@
                 hideLoading();
                 alert(data.message);
                 if (data.success) {
+                    const targetRoom = roomsCache.find(r => Number(r.id) === roomId);
+                    if (targetRoom) {
+                        targetRoom.custom_rent = rentVal;
+                        targetRoom.custom_cable = cableVal;
+                        targetRoom.custom_fridge = fridgeVal;
+                    }
                     await loadRooms();
-                    const updatedRoom = roomsCache.find(r => Number(r.id) === roomId) || {};
+                    const updatedRoom = roomsCache.find(r => Number(r.id) === roomId) || targetRoom || {};
                     updateRoomRateSourceUI(updatedRoom);
                 }
             } catch (err) {
@@ -1650,11 +1656,17 @@
                 hideLoading();
                 alert('รีเซ็ตค่าใช้จ่ายของห้องนี้กลับเป็นค่ากลางเรียบร้อยแล้ว');
                 if (data.success) {
+                    const targetRoom = roomsCache.find(r => Number(r.id) === roomId);
+                    if (targetRoom) {
+                        targetRoom.custom_rent = null;
+                        targetRoom.custom_cable = null;
+                        targetRoom.custom_fridge = null;
+                    }
                     await loadRooms();
                     document.getElementById('rentAmount').value = currentSettings.default_rent ?? '';
                     document.getElementById('cableAmount').value = currentSettings.cable_internet_fee ?? '';
                     document.getElementById('fridgeAmount').value = currentSettings.fridge_fee ?? '';
-                    const updatedRoom = roomsCache.find(r => Number(r.id) === roomId) || {};
+                    const updatedRoom = roomsCache.find(r => Number(r.id) === roomId) || targetRoom || {};
                     updateRoomRateSourceUI(updatedRoom);
                     recalcBillPreview();
                 }
