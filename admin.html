@@ -224,7 +224,7 @@
             <div class="flex flex-wrap justify-between items-center gap-3 px-6 py-4 border-b bg-slate-50 no-print">
                 <div>
                     <h2 class="text-xl font-bold text-slate-800">📊 บัญชีรายรับ-รายจ่ายของหอพัก & สรุปกำไรประจำเดือน</h2>
-                    <p class="text-xs text-slate-500">เลือกดูข้อมูลย้อนหลังได้ 2 ปี (12 เดือน) และบันทึกรายจ่ายของหอพักในแต่ละเดือน</p>
+                    <p class="text-xs text-slate-500">เลือกดูข้อมูลย้อนหลังได้ 2 ปี (12 เดือน) และบันทึกรายจ่ายพร้อมค่าเหรียญตู้ซักผ้าในแต่ละเดือน</p>
                 </div>
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="printMonthlyReport()" class="bg-indigo-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold hover:bg-indigo-700 transition">🖨️ พิมพ์ / Save PDF รายงาน</button>
@@ -235,7 +235,7 @@
             <div id="monthlyReportPrintArea" class="p-4 md:p-6 overflow-y-auto space-y-6">
                 <div class="bg-slate-50 border rounded-2xl p-4 no-print">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-3">
-                        <span class="text-sm font-bold text-slate-800">📅 เลือกปีและเดือนที่ต้องการดูบัญชี / บันทึกรายจ่าย</span>
+                        <span class="text-sm font-bold text-slate-800">📅 เลือกปีและเดือนที่ต้องการดูบัญชี / บันทึกข้อมูล</span>
                         <div class="flex items-center gap-2">
                             <label class="text-xs font-medium text-slate-600">เลือกปี (ย้อนหลัง 2 ปี):</label>
                             <select id="reportYearSelect" onchange="handleReportYearChange()" class="px-3 py-1.5 border rounded-lg bg-white text-sm font-semibold text-indigo-700 outline-none focus:ring-2 focus:ring-indigo-400"></select>
@@ -247,14 +247,14 @@
                 <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3 print-avoid-break">
                     <div>
                         <h3 class="text-lg font-bold text-indigo-900" id="activeReportHeading">สรุปรายรับ-รายจ่าย ประจำเดือน -</h3>
-                        <p class="text-xs text-slate-500">ข้อมูลรายรับห้องพักอ้างอิงเฉพาะยอดที่แอดมินกดยืนยันรับเงิน/อนุมัติสลิปแล้วเท่านั้น</p>
+                        <p class="text-xs text-slate-500">ข้อมูลรายรับห้องพักอ้างอิงเฉพาะยอดที่แอดมินกดยืนยันรับเงิน/อนุมัติสลิปแล้ว รวมกับรายได้ค่าเหรียญตู้ซักผ้า</p>
                     </div>
-                    <span id="expenseSavedBadge" class="text-xs px-3 py-1 rounded-full bg-slate-100 text-slate-600 font-medium">ยังไม่ได้บันทึกรายจ่ายเดือนนี้</span>
+                    <span id="expenseSavedBadge" class="text-xs px-3 py-1 rounded-full bg-slate-100 text-slate-600 font-medium">ยังไม่ได้บันทึกข้อมูลเดือนนี้</span>
                 </div>
 
                 <div id="dormExpenseSection" class="bg-amber-50/50 border border-amber-200 rounded-2xl p-4 md:p-5 print-avoid-break">
                     <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-                        <h4 class="text-base font-bold text-amber-900">🧾 ตารางบันทึกรายจ่ายของหอพัก (ประจำเดือน <span id="expenseFormMonthLabel">-</span>)</h4>
+                        <h4 class="text-base font-bold text-amber-900">🧾 ตารางบันทึกรายจ่ายหอพัก & รายรับเสริม (ประจำเดือน <span id="expenseFormMonthLabel">-</span>)</h4>
                         <span class="text-xs text-amber-700 no-print">กรอกข้อมูลแล้วกดบันทึก ระบบจะเก็บลง Google Sheets ทันที</span>
                     </div>
 
@@ -262,31 +262,31 @@
                         <div id="dormExpenseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                             <div class="bg-white p-3 rounded-xl border">
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">1. ค่าแรงแอดมิน (บาท)</label>
-                                <input type="number" step="any" min="0" id="expAdminWage" placeholder="0" oninput="recalcDormExpenseTotal()" class="w-full px-3 py-1.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-400">
+                                <input type="number" step="any" min="0" id="expAdminWage" placeholder="0" oninput="recalcDormAccountingLive()" class="w-full px-3 py-1.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-400">
                             </div>
                             <div class="bg-white p-3 rounded-xl border">
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">2. แม่บ้าน (บาท)</label>
-                                <input type="number" step="any" min="0" id="expMaidWage" placeholder="0" oninput="recalcDormExpenseTotal()" class="w-full px-3 py-1.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-400">
+                                <input type="number" step="any" min="0" id="expMaidWage" placeholder="0" oninput="recalcDormAccountingLive()" class="w-full px-3 py-1.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-400">
                             </div>
                             <div class="bg-white p-3 rounded-xl border">
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">3. ค่าไฟรวม (บาท)</label>
-                                <input type="number" step="any" min="0" id="expTotalElectric" placeholder="0" oninput="recalcDormExpenseTotal()" class="w-full px-3 py-1.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-400">
+                                <input type="number" step="any" min="0" id="expTotalElectric" placeholder="0" oninput="recalcDormAccountingLive()" class="w-full px-3 py-1.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-400">
                             </div>
                             <div class="bg-white p-3 rounded-xl border">
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">4. ค่าน้ำรวม (บาท)</label>
-                                <input type="number" step="any" min="0" id="expTotalWater" placeholder="0" oninput="recalcDormExpenseTotal()" class="w-full px-3 py-1.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-400">
+                                <input type="number" step="any" min="0" id="expTotalWater" placeholder="0" oninput="recalcDormAccountingLive()" class="w-full px-3 py-1.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-400">
                             </div>
                             <div class="bg-white p-3 rounded-xl border">
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">5. ค่าเคเบิ้ลรวม (บาท)</label>
-                                <input type="number" step="any" min="0" id="expTotalCable" placeholder="0" oninput="recalcDormExpenseTotal()" class="w-full px-3 py-1.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-400">
+                                <input type="number" step="any" min="0" id="expTotalCable" placeholder="0" oninput="recalcDormAccountingLive()" class="w-full px-3 py-1.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-400">
                             </div>
                             <div class="bg-white p-3 rounded-xl border">
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">6. ค่าขยะ (บาท)</label>
-                                <input type="number" step="any" min="0" id="expTrashFee" placeholder="0" oninput="recalcDormExpenseTotal()" class="w-full px-3 py-1.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-400">
+                                <input type="number" step="any" min="0" id="expTrashFee" placeholder="0" oninput="recalcDormAccountingLive()" class="w-full px-3 py-1.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-400">
                             </div>
                             <div class="bg-white p-3 rounded-xl border sm:col-span-2 lg:col-span-2">
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">7. อื่นๆ (บาท)</label>
-                                <input type="number" step="any" min="0" id="expOtherExpense" placeholder="0" oninput="recalcDormExpenseTotal()" class="w-full px-3 py-1.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-400">
+                                <input type="number" step="any" min="0" id="expOtherExpense" placeholder="0" oninput="recalcDormAccountingLive()" class="w-full px-3 py-1.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-400">
                             </div>
                         </div>
 
@@ -302,9 +302,22 @@
                             </div>
                         </div>
 
+                        <!-- ส่วนต่อท้ายรายจ่าย: รายรับเสริม (ค่าเหรียญตู้ซักผ้า) -->
+                        <div class="bg-emerald-50/90 border border-emerald-200 rounded-xl p-3.5">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <label for="incWashingMachine" class="block text-xs font-bold text-emerald-900">💰 รายรับเสริมประจำเดือน: ค่าเหรียญตู้ซักผ้า (บาท)</label>
+                                    <p class="text-[11px] text-emerald-700">ยอดนี้จะถูกนำไปรวมกับค่าเช่าที่เก็บได้ เพื่อคำนวณกำไรสุทธิของหอพัก</p>
+                                </div>
+                                <div class="w-full sm:w-56 shrink-0">
+                                    <input type="number" step="any" min="0" id="incWashingMachine" placeholder="0" oninput="recalcDormAccountingLive()" class="w-full px-3 py-2 border border-emerald-300 rounded-lg bg-white text-sm font-bold text-emerald-800 text-right outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="flex justify-end no-print">
                             <button type="submit" class="bg-amber-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-amber-700 transition shadow-sm">
-                                💾 บันทึกรายจ่ายเข้า Google Sheets
+                                💾 บันทึกรายรับ-รายจ่ายเข้า Google Sheets
                             </button>
                         </div>
                     </form>
@@ -313,15 +326,16 @@
                 <!-- สรุปผลประกอบการ -->
                 <div id="finalSummaryGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 print-avoid-break">
                     <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
-                        <p class="text-xs font-semibold text-emerald-800">1. ยอดรวมเก็บค่าเช่าได้ทั้งหมด (ยืนยันสลิปแล้ว)</p>
+                        <p class="text-xs font-semibold text-emerald-800">1. ยอดรวมรายรับทั้งหมด (ค่าเช่า + ตู้ซักผ้า)</p>
                         <p class="text-2xl font-bold text-emerald-700 mt-1" id="finalTotalIncome">0 ฿</p>
+                        <p class="text-[11px] text-emerald-700 mt-1" id="finalIncomeBreakdown">ค่าเช่า: 0 ฿ + ตู้ซักผ้า: 0 ฿</p>
                     </div>
                     <div class="bg-red-50 border border-red-200 rounded-2xl p-4">
                         <p class="text-xs font-semibold text-red-800">2. ยอดรวมรายจ่ายของหอพัก (7 รายการ)</p>
                         <p class="text-2xl font-bold text-red-700 mt-1" id="finalTotalExpense">0 ฿</p>
                     </div>
                     <div id="finalProfitCard" class="bg-indigo-900 text-white rounded-2xl p-4 shadow-md">
-                        <p class="text-xs font-semibold text-indigo-200">3. สรุปกำไรสุทธิ (รายรับ - รายจ่าย)</p>
+                        <p class="text-xs font-semibold text-indigo-200">3. สรุปกำไรสุทธิ (รายรับรวม - รายจ่าย)</p>
                         <p class="text-2xl font-bold text-emerald-400 mt-1" id="finalNetProfit">0 ฿</p>
                     </div>
                 </div>
@@ -813,7 +827,7 @@
         // ==========================================
         // 🔗 URL เว็บแอปของ Google Apps Script
         // ==========================================
-       const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxgN71UqcndtLXTktUbfAk6eNpPvz-pv5B1foNr_oADkPtO3PeuyTw7VFVbKTwyayTS/exec';
+        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxgN71UqcndtLXTktUbfAk6eNpPvz-pv5B1foNr_oADkPtO3PeuyTw7VFVbKTwyayTS/exec';
 
         let adminToken = '';
         let activeAdminChatRoomId = null;
@@ -821,6 +835,7 @@
         let roomsCache = [];
         let activeHistoryRoom = { id: null, roomNumber: '' };
         let activeHistoryBillsCache = [];
+        let activeMonthRentCollected = 0;
         let currentSettings = {
             default_rent: 3500,
             cable_internet_fee: 300,
@@ -1073,7 +1088,7 @@
             await fetchMonthlyReport(selectedReportMonth, selectedReportYear);
         }
 
-        function recalcDormExpenseTotal() {
+        function recalcDormAccountingLive() {
             const v1 = Number(document.getElementById('expAdminWage').value || 0);
             const v2 = Number(document.getElementById('expMaidWage').value || 0);
             const v3 = Number(document.getElementById('expTotalElectric').value || 0);
@@ -1081,9 +1096,24 @@
             const v5 = Number(document.getElementById('expTotalCable').value || 0);
             const v6 = Number(document.getElementById('expTrashFee').value || 0);
             const v7 = Number(document.getElementById('expOtherExpense').value || 0);
-            const total = v1 + v2 + v3 + v4 + v5 + v6 + v7;
-            document.getElementById('expTotalPreview').innerText = `${total.toLocaleString()} ฿`;
-            return total;
+            const totalExpense = v1 + v2 + v3 + v4 + v5 + v6 + v7;
+
+            const washingIncome = Number(document.getElementById('incWashingMachine').value || 0);
+            const totalIncome = activeMonthRentCollected + washingIncome;
+            const netProfit = totalIncome - totalExpense;
+
+            document.getElementById('expTotalPreview').innerText = `${totalExpense.toLocaleString()} ฿`;
+            document.getElementById('finalTotalIncome').innerText = `${totalIncome.toLocaleString()} ฿`;
+            document.getElementById('finalIncomeBreakdown').innerText = `ค่าเช่า: ${activeMonthRentCollected.toLocaleString()} ฿ + ตู้ซักผ้า: ${washingIncome.toLocaleString()} ฿`;
+            document.getElementById('finalTotalExpense').innerText = `${totalExpense.toLocaleString()} ฿`;
+
+            const profitEl = document.getElementById('finalNetProfit');
+            profitEl.innerText = `${netProfit.toLocaleString()} ฿`;
+            profitEl.className = netProfit >= 0
+                ? 'text-2xl font-bold text-emerald-400 mt-1'
+                : 'text-2xl font-bold text-rose-400 mt-1';
+
+            return { totalExpense, washingIncome, totalIncome, netProfit };
         }
 
         async function fetchMonthlyReport(month, year) {
@@ -1126,7 +1156,7 @@
                         class="text-left p-2.5 rounded-xl border transition flex flex-col justify-between ${cardClass}">
                         <div class="flex justify-between items-center w-full mb-1">
                             <span class="font-bold text-xs">เดือน ${item.month} (${mName})</span>
-                            ${item.has_expense_saved ? `<span class="text-[10px] px-1.5 py-0.2 rounded ${isSelected ? 'bg-amber-400 text-slate-900' : 'bg-amber-100 text-amber-800'}">บันทึกรายจ่ายแล้ว</span>` : ''}
+                            ${item.has_expense_saved ? `<span class="text-[10px] px-1.5 py-0.2 rounded ${isSelected ? 'bg-amber-400 text-slate-900' : 'bg-amber-100 text-amber-800'}">บันทึกแล้ว</span>` : ''}
                         </div>
                         <p class="text-[11px] font-semibold ${incomeTextClass}">รับ: ${collected.toLocaleString()} ฿</p>
                         <p class="text-[11px] ${subTextClass}">จ่าย: ${expense.toLocaleString()} ฿</p>
@@ -1153,16 +1183,16 @@
             document.getElementById('expTrashFee').value = exp.trash_fee || '';
             document.getElementById('expOtherExpense').value = exp.other_expense || '';
             document.getElementById('expOtherNote').value = exp.other_note || '';
+            document.getElementById('incWashingMachine').value = exp.washing_machine_income || '';
             syncExpenseNotePrint();
-            recalcDormExpenseTotal();
 
             const badge = document.getElementById('expenseSavedBadge');
             if (exp.updated_at) {
                 badge.className = 'text-xs px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold';
-                badge.innerText = `✅ บันทึกรายจ่ายเดือน ${report.expense_month} แล้ว`;
+                badge.innerText = `✅ บันทึกข้อมูลเดือน ${report.expense_month} แล้ว`;
             } else {
                 badge.className = 'text-xs px-3 py-1 rounded-full bg-slate-100 text-slate-600 font-medium';
-                badge.innerText = `ยังไม่ได้บันทึกรายจ่ายเดือน ${report.expense_month}`;
+                badge.innerText = `ยังไม่ได้บันทึกข้อมูลเดือน ${report.expense_month}`;
             }
 
             const tbody = document.getElementById('monthlyRoomsTableBody');
@@ -1193,26 +1223,17 @@
 
             const summary = report.summary || {};
             const totalBilled = Number(summary.total_billed_all_rooms || 0);
-            const totalCollected = Number(summary.total_rent_collected || 0);
-            const totalExpense = Number(summary.total_dorm_expense || 0);
-            const netProfit = Number(summary.net_profit || 0);
+            activeMonthRentCollected = Number(summary.total_rent_collected || 0);
 
             document.getElementById('sumAllRoomsBilled').innerText = `${totalBilled.toLocaleString()} ฿`;
-            document.getElementById('sumAllRoomsCollected').innerText = `${totalCollected.toLocaleString()} ฿`;
+            document.getElementById('sumAllRoomsCollected').innerText = `${activeMonthRentCollected.toLocaleString()} ฿`;
 
-            document.getElementById('finalTotalIncome').innerText = `${totalCollected.toLocaleString()} ฿`;
-            document.getElementById('finalTotalExpense').innerText = `${totalExpense.toLocaleString()} ฿`;
-
-            const profitEl = document.getElementById('finalNetProfit');
-            profitEl.innerText = `${netProfit.toLocaleString()} ฿`;
-            profitEl.className = netProfit >= 0
-                ? 'text-2xl font-bold text-emerald-400 mt-1'
-                : 'text-2xl font-bold text-rose-400 mt-1';
+            recalcDormAccountingLive();
         }
 
         document.getElementById('dormExpenseForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            showLoading('กำลังบันทึกรายจ่ายหอพัก...');
+            showLoading('กำลังบันทึกรายรับ-รายจ่ายหอพัก...');
             try {
                 const data = await gasPost({
                     action: 'saveMonthlyExpenses',
@@ -1225,7 +1246,8 @@
                     total_cable: Number(document.getElementById('expTotalCable').value || 0),
                     trash_fee: Number(document.getElementById('expTrashFee').value || 0),
                     other_expense: Number(document.getElementById('expOtherExpense').value || 0),
-                    other_note: document.getElementById('expOtherNote').value.trim()
+                    other_note: document.getElementById('expOtherNote').value.trim(),
+                    washing_machine_income: Number(document.getElementById('incWashingMachine').value || 0)
                 });
                 hideLoading();
                 alert(data.message);
@@ -1234,7 +1256,7 @@
                 }
             } catch (err) {
                 hideLoading();
-                alert('เกิดข้อผิดพลาดในการบันทึกรายจ่ายของหอพัก');
+                alert('เกิดข้อผิดพลาดในการบันทึกรายรับ-รายจ่ายของหอพัก');
             }
         });
 
@@ -1555,6 +1577,29 @@
             }
         }
 
+        document.getElementById('adminChatForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!activeAdminChatRoomId) return;
+            const input = document.getElementById('adminChatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            input.value = '';
+            try {
+                const data = await gasPost({
+                    action: 'sendChat',
+                    room_id: activeAdminChatRoomId,
+                    sender_role: 'admin',
+                    message
+                });
+                if (data.success) {
+                    await fetchAdminChatMessages(activeAdminChatRoomId, true);
+                }
+            } catch (err) {
+                alert('ส่งข้อความไม่สำเร็จ');
+            }
+        });
+
         // ==========================================
         // ออกบิลประจำเดือน + บันทึกค่าใช้จ่ายคงที่เฉพาะห้อง
         // ==========================================
@@ -1607,7 +1652,7 @@
             document.getElementById('billModal').classList.remove('hidden');
         }
 
-       async function saveCustomRoomRates() {
+        async function saveCustomRoomRates() {
             const roomId = Number(document.getElementById('modalRoomId').value);
             const rentVal = Number(document.getElementById('rentAmount').value || 0);
             const cableVal = Number(document.getElementById('cableAmount').value || 0);
